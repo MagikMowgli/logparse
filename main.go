@@ -24,12 +24,5 @@ func main() {
 			fmt.Println(line)
 		}
 	}
-
-
-
-
-
-
-
 }
 
