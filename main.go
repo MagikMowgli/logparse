@@ -11,7 +11,7 @@ import (
 func main() {
 	fmt.Println("Log parser starting ...")
 	
-	file, err := os.Open("app.log")
+	file, err := os.Open(os.Args[1])
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -20,7 +20,7 @@ func main() {
 
 	for scanner.Scan() {
 		line := scanner.Text()
-		if strings.Contains(line, "ERROR"){
+		if strings.Contains(line, os.Args[2]) {
 			fmt.Println(line)
 		}
 	}
